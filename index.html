@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Sara ✨</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #4A2B5A;
+            --glass: rgba(255, 255, 255, 0.9);
+            --soft-pink: #fff5f7;
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100vh; width: 100vw;
+            overflow: hidden; font-family: 'Poppins', sans-serif;
+            background: var(--soft-pink);
+            touch-action: manipulation;
+        }
+
+        .full-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            z-index: -2; opacity: 0.4;
+        }
+
+        /* PHOTO FRAME STYLE */
+        .f-img {
+            position: absolute; 
+            width: clamp(100px, 20vw, 140px); 
+            background: white; padding: 6px 6px 20px 6px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: floatAnim 7s ease-in-out infinite;
+            pointer-events: auto;
+            border-radius: 2px;
+            cursor: pointer;
+            z-index: 50;
+        }
+
+        /* Original Aesthetic Positioning */
+        .l1 { top: 5%; left: 4%; --rot: -5deg; }
+        .l2 { top: 30%; left: 8%; --rot: 3deg; }
+        .l3 { top: 55%; left: 4%; --rot: -4deg; }
+        .l4 { top: 80%; left: 8%; --rot: 6deg; }
+        .r1 { top: 5%; right: 4%; --rot: 5deg; }
+        .r2 { top: 30%; right: 8%; --rot: -3deg; }
+        .r3 { top: 55%; right: 4%; --rot: 4deg; }
+        .r4 { top: 80%; right: 8%; --rot: -6deg; }
+
+        @keyframes floatAnim {
+            0%, 100% { transform: translateY(0) rotate(var(--rot)); }
+            50% { transform: translateY(-10px) rotate(calc(var(--rot) + 1deg)); }
+        }
+
+        .screen {
+            position: absolute; width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+            text-align: center; transition: 0.6s ease;
+            z-index: 10; padding: 15px; box-sizing: border-box;
+        }
+        .hidden { opacity: 0; pointer-events: none; transform: scale(0.9); }
+        .passed { opacity: 0; pointer-events: none; transform: translateY(-100%); }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(8px);
+            padding: 40px 25px; border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            width: 100%; max-width: 380px;
+            border: 1px solid rgba(255,255,255,0.5);
+            z-index: 100;
+        }
+
+        #mobile-quote {
+            position: fixed;
+            bottom: 12%; left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            z-index: 10000;
+            opacity: 0;
+            transition: 0.3s;
+            text-align: center;
+            pointer-events: none;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--accent); margin-bottom: 10px; }
+        .quote-text { font-family: 'Dancing Script', cursive; font-size: 1.4rem; color: #5e3a70; margin: 15px 0; }
+        
+        .btn {
+            background: var(--accent); color: white; border: none;
+            padding: 14px 35px; border-radius: 50px; font-weight: 600;
+            text-transform: uppercase; cursor: pointer; letter-spacing: 1.5px;
+            font-size: 0.85rem; margin-top: 10px;
+        }
+
+        .album-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;
+        }
+        .album-img { width: 100%; border-radius: 10px; border: 2px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="full-bg"></div>
+    <div id="mobile-quote">Bestie vibes! ✨</div>
+
+    <div class="side-gallery">
+        <img src="img1.jpeg" class="f-img l1" onclick="saySomething(event)">
+        <img src="img2.jpeg" class="f-img l2" onclick="saySomething(event)">
+        <img src="img3.jpeg" class="f-img l3" onclick="saySomething(event)">
+        <img src="img3.jpeg" class="f-img l4" onclick="saySomething(event)">
+        <img src="img4.jpeg" class="f-img r1" onclick="saySomething(event)">
+        <img src="img5.jpeg" class="f-img r2" onclick="saySomething(event)">
+        <img src="img1.jpeg" class="f-img r3" onclick="saySomething(event)">
+        <img src="img5.jpeg" class="f-img r4" onclick="saySomething(event)">
+    </div>
+
+    <audio id="bdaySong" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3"></audio>
+
+    <div id="s1" class="screen">
+        <div class="glass-card">
+            <h1>Hey Sara! ✨</h1>
+            <p class="quote-text">"Tap the pictures for a message!"</p>
+            <button class="btn" onclick="next(1, 2)">Open Gift 🎁</button>
+        </div>
+    </div>
+
+    <div id="s2" class="screen hidden">
+        <div class="glass-card">
+            <h1>Bestie,</h1>
+            <p class="quote-text">"Real friendship is when you walk into their house and your WiFi connects automatically."</p>
+            <button class="btn" onclick="next(2, 3)">Make a Wish 🎂</button>
+        </div>
+    </div>
+
+    <div id="s3" class="screen hidden">
+        <div class="glass-card">
+            <h1>Make a Wish!</h1>
+            <div id="cake" style="font-size: 80px; margin: 20px; cursor: pointer;" onclick="blow()">🎂</div>
+            <p id="hint">Tap the cake!</p>
+            <button id="fb" class="btn" style="display:none;" onclick="next(3, 4)">Final Surprise 🎁</button>
+        </div>
+    </div>
+
+    <div id="s4" class="screen hidden">
+        <div class="glass-card">
+            <h1>Happy Birthday Dear SARA!</h1>
+            <div class="album-grid">
+                <img src="img4.jpeg" class="album-img">
+                <img src="img3.jpeg" class="album-img">
+                <img src="img1.jpeg" class="album-img">
+                <img src="img2.jpeg" class="album-img">
+            </div>
+            <p class="quote-text">You're the best, Sara!</p>
+            <button class="btn" onclick="location.reload()">Replay 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        const bffQuotes = [
+            "Sara, you're the best! 🌟",
+            "Keep shining, bestie! ✨",
+            "So glad we're friends! 🍀",
+            "Birthday Queen Sara! 👑",
+            "You deserve the best day! 🎂",
+            "Stay awesome, Sara! 😎"
+        ];
+
+        function saySomething(e) {
+            e.stopPropagation();
+            const bubble = document.getElementById('mobile-quote');
+            bubble.innerText = bffQuotes[Math.floor(Math.random() * bffQuotes.length)];
+            bubble.style.opacity = '1';
+            
+            confetti({
+                particleCount: 25,
+                origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }
+            });
+
+            setTimeout(() => { bubble.style.opacity = '0'; }, 2000);
+        }
+
+        function next(f, t) {
+            document.getElementById('s' + f).classList.add('passed');
+            document.getElementById('s' + t).classList.remove('hidden');
+            if(f === 1) {
+                document.getElementById('bdaySong').play().catch(() => {});
+            }
+            confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+        }
+
+        function blow() {
+            document.getElementById('cake').innerHTML = '🍰';
+            document.getElementById('hint').innerText = "Wish granted! ✨";
+            document.getElementById('fb').style.display = 'inline-block';
+            confetti({ particleCount: 150, spread: 70 });
+        }
+    </script>
+</body>
+</html>
