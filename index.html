@@ -9,7 +9,7 @@
     <style>
         :root {
             --accent: #4A2B5A;
-            --glass: rgba(255, 255, 255, 0.9);
+            --glass: rgba(255, 255, 255, 0.95);
             --soft-pink: #fff5f7;
         }
 
@@ -23,110 +23,94 @@
         .full-bg {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
-            z-index: -2; opacity: 0.4;
+            z-index: -2; opacity: 0.6;
         }
 
-        /* PHOTO FRAME STYLE */
+        /* FLOATING PHOTOS - Hidden on Mobile to clear the view */
+        .side-gallery { display: none; }
+
+        @media (min-width: 768px) {
+            .side-gallery { 
+                display: block; position: fixed; width: 100%; height: 100%; z-index: 50; pointer-events: none; 
+            }
+        }
+
         .f-img {
-            position: absolute; 
-            width: clamp(100px, 20vw, 140px); 
-            background: white; padding: 6px 6px 20px 6px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            animation: floatAnim 7s ease-in-out infinite;
-            pointer-events: auto;
-            border-radius: 2px;
-            cursor: pointer;
-            z-index: 50;
+            position: absolute; width: 120px; background: white; padding: 5px 5px 15px 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); animation: floatAnim 7s ease-in-out infinite;
+            pointer-events: auto; border-radius: 2px; cursor: pointer;
         }
 
-        /* Original Aesthetic Positioning */
-        .l1 { top: 5%; left: 4%; --rot: -5deg; }
-        .l2 { top: 30%; left: 8%; --rot: 3deg; }
-        .l3 { top: 55%; left: 4%; --rot: -4deg; }
-        .l4 { top: 80%; left: 8%; --rot: 6deg; }
-        .r1 { top: 5%; right: 4%; --rot: 5deg; }
-        .r2 { top: 30%; right: 8%; --rot: -3deg; }
-        .r3 { top: 55%; right: 4%; --rot: 4deg; }
-        .r4 { top: 80%; right: 8%; --rot: -6deg; }
+        /* Positions for larger screens */
+        .l1 { top: 10%; left: 5%; --rot: -5deg; }
+        .l2 { top: 60%; left: 8%; --rot: 4deg; }
+        .r1 { top: 10%; right: 5%; --rot: 5deg; }
+        .r2 { top: 60%; right: 8%; --rot: -4deg; }
 
         @keyframes floatAnim {
             0%, 100% { transform: translateY(0) rotate(var(--rot)); }
             50% { transform: translateY(-10px) rotate(calc(var(--rot) + 1deg)); }
         }
 
+        /* MAIN SCREENS */
         .screen {
             position: absolute; width: 100%; height: 100%;
             display: flex; justify-content: center; align-items: center;
-            text-align: center; transition: 0.6s ease;
-            z-index: 10; padding: 15px; box-sizing: border-box;
+            text-align: center; transition: 0.6s ease; z-index: 100; padding: 20px; box-sizing: border-box;
         }
         .hidden { opacity: 0; pointer-events: none; transform: scale(0.9); }
         .passed { opacity: 0; pointer-events: none; transform: translateY(-100%); }
 
         .glass-card {
-            background: var(--glass);
-            backdrop-filter: blur(8px);
-            padding: 40px 25px; border-radius: 30px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
-            width: 100%; max-width: 380px;
-            border: 1px solid rgba(255,255,255,0.5);
-            z-index: 100;
+            background: var(--glass); backdrop-filter: blur(10px);
+            padding: 30px 20px; border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%; max-width: 340px; border: 1px solid white;
         }
 
-        #mobile-quote {
-            position: fixed;
-            bottom: 12%; left: 50%;
-            transform: translateX(-50%);
-            background: var(--accent);
-            color: white;
-            padding: 12px 20px;
-            border-radius: 25px;
-            font-size: 0.95rem;
-            z-index: 10000;
-            opacity: 0;
-            transition: 0.3s;
-            text-align: center;
-            pointer-events: none;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        /* MINI PREVIEW FOR MOBILE (Inside Card) */
+        .mobile-preview {
+            display: flex; justify-content: center; gap: 10px; margin-bottom: 15px;
+        }
+        .mini-photo {
+            width: 60px; height: 60px; object-fit: cover; border-radius: 50%;
+            border: 3px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
 
-        h1 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--accent); margin-bottom: 10px; }
-        .quote-text { font-family: 'Dancing Script', cursive; font-size: 1.4rem; color: #5e3a70; margin: 15px 0; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--accent); margin: 10px 0; }
+        .quote-text { font-family: 'Dancing Script', cursive; font-size: 1.3rem; color: #5e3a70; margin: 15px 0; line-height: 1.4; }
         
         .btn {
             background: var(--accent); color: white; border: none;
-            padding: 14px 35px; border-radius: 50px; font-weight: 600;
-            text-transform: uppercase; cursor: pointer; letter-spacing: 1.5px;
-            font-size: 0.85rem; margin-top: 10px;
+            padding: 12px 30px; border-radius: 50px; font-weight: 600;
+            text-transform: uppercase; cursor: pointer; letter-spacing: 1px; font-size: 0.8rem;
         }
 
-        .album-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0;
-        }
-        .album-img { width: 100%; border-radius: 10px; border: 2px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        /* GRID FOR FINAL PAGE */
+        .album-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 15px 0; }
+        .album-img { width: 100%; height: 120px; object-fit: cover; border-radius: 10px; border: 2px solid white; }
     </style>
 </head>
 <body>
     <div class="full-bg"></div>
-    <div id="mobile-quote">Bestie vibes! ✨</div>
 
     <div class="side-gallery">
         <img src="img1.jpeg" class="f-img l1" onclick="saySomething(event)">
         <img src="img2.jpeg" class="f-img l2" onclick="saySomething(event)">
-        <img src="img3.jpeg" class="f-img l3" onclick="saySomething(event)">
-        <img src="img3.jpeg" class="f-img l4" onclick="saySomething(event)">
         <img src="img4.jpeg" class="f-img r1" onclick="saySomething(event)">
         <img src="img5.jpeg" class="f-img r2" onclick="saySomething(event)">
-        <img src="img1.jpeg" class="f-img r3" onclick="saySomething(event)">
-        <img src="img5.jpeg" class="f-img r4" onclick="saySomething(event)">
     </div>
 
     <audio id="bdaySong" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3"></audio>
 
     <div id="s1" class="screen">
         <div class="glass-card">
+            <div class="mobile-preview">
+                <img src="img1.jpeg" class="mini-photo">
+                <img src="img2.jpeg" class="mini-photo">
+            </div>
             <h1>Hey Sara! ✨</h1>
-            <p class="quote-text">"Tap the pictures for a message!"</p>
+            <p class="quote-text">"A little something for someone special..."</p>
             <button class="btn" onclick="next(1, 2)">Open Gift 🎁</button>
         </div>
     </div>
@@ -142,7 +126,7 @@
     <div id="s3" class="screen hidden">
         <div class="glass-card">
             <h1>Make a Wish!</h1>
-            <div id="cake" style="font-size: 80px; margin: 20px; cursor: pointer;" onclick="blow()">🎂</div>
+            <div id="cake" style="font-size: 60px; margin: 15px; cursor: pointer;" onclick="blow()">🎂</div>
             <p id="hint">Tap the cake!</p>
             <button id="fb" class="btn" style="display:none;" onclick="next(3, 4)">Final Surprise 🎁</button>
         </div>
@@ -150,56 +134,40 @@
 
     <div id="s4" class="screen hidden">
         <div class="glass-card">
-            <h1>Happy Birthday Dear SARA!</h1>
+            <h1>Happy Birthday Sara!</h1>
             <div class="album-grid">
-                <img src="img4.jpeg" class="album-img">
-                <img src="img3.jpeg" class="album-img">
                 <img src="img1.jpeg" class="album-img">
                 <img src="img2.jpeg" class="album-img">
+                <img src="img3.jpeg" class="album-img">
+                <img src="img4.jpeg" class="album-img">
             </div>
-            <p class="quote-text">You're the best, Sara!</p>
+            <p class="quote-text">You're the best!</p>
             <button class="btn" onclick="location.reload()">Replay 🔄</button>
         </div>
     </div>
 
     <script>
-        const bffQuotes = [
-            "Sara, you're the best! 🌟",
-            "Keep shining, bestie! ✨",
-            "So glad we're friends! 🍀",
-            "Birthday Queen Sara! 👑",
-            "You deserve the best day! 🎂",
-            "Stay awesome, Sara! 😎"
-        ];
-
-        function saySomething(e) {
-            e.stopPropagation();
-            const bubble = document.getElementById('mobile-quote');
-            bubble.innerText = bffQuotes[Math.floor(Math.random() * bffQuotes.length)];
-            bubble.style.opacity = '1';
-            
-            confetti({
-                particleCount: 25,
-                origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }
-            });
-
-            setTimeout(() => { bubble.style.opacity = '0'; }, 2000);
-        }
-
         function next(f, t) {
             document.getElementById('s' + f).classList.add('passed');
             document.getElementById('s' + t).classList.remove('hidden');
             if(f === 1) {
                 document.getElementById('bdaySong').play().catch(() => {});
             }
-            confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+            confetti({ particleCount: 40, spread: 50, origin: { y: 0.7 } });
         }
 
         function blow() {
             document.getElementById('cake').innerHTML = '🍰';
             document.getElementById('hint').innerText = "Wish granted! ✨";
             document.getElementById('fb').style.display = 'inline-block';
-            confetti({ particleCount: 150, spread: 70 });
+            confetti({ particleCount: 100, spread: 70 });
+        }
+
+        function saySomething(e) {
+            confetti({
+                particleCount: 20,
+                origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }
+            });
         }
     </script>
 </body>
